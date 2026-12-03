@@ -4,8 +4,7 @@ abstract final class AuthStrings {
   static const usernameLabel = 'Usuario';
   static const usernameHint = 'Código-programa';
   static const usernameRequired = 'Ingresa tu usuario.';
-  static const usernameInvalid =
-      'Usa el formato código-programa (ej. 2012345-3D01).';
+  static const usernameInvalid = 'Usa el formato código-programa.';
   static const passwordLabel = 'Contraseña';
   static const passwordRequired = 'Ingresa tu contraseña.';
   static const loggingIn = 'Iniciando sesión...';

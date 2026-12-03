@@ -40,6 +40,9 @@ class _FakeController extends PlatformWebViewController {
   Future<void> setJavaScriptMode(JavaScriptMode javaScriptMode) async {}
 
   @override
+  Future<void> setBackgroundColor(Color color) async {}
+
+  @override
   Future<void> setPlatformNavigationDelegate(
     PlatformNavigationDelegate handler,
   ) async {}
