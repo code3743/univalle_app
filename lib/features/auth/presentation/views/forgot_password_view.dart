@@ -52,7 +52,7 @@ class _ForgotPasswordViewState extends ConsumerState<ForgotPasswordView> {
     FocusScope.of(context).unfocus();
     ref
         .read(resetPasswordViewModelProvider.notifier)
-        .resetPassword(username: _usernameController.text.trim());
+        .resetPassword(username: normalizeUsername(_usernameController.text));
   }
 
   Future<void> _showSuccessDialog(String email) async {
@@ -86,7 +86,9 @@ class _ForgotPasswordViewState extends ConsumerState<ForgotPasswordView> {
     final state = ref.watch(resetPasswordViewModelProvider);
     final isLoading = state.isLoading;
     final cooldown = ref.watch(
-      resetPasswordCooldownViewModelProvider(_usernameController.text.trim()),
+      resetPasswordCooldownViewModelProvider(
+        normalizeUsername(_usernameController.text),
+      ),
     );
     final isBlocked = isLoading || cooldown > 0;
 

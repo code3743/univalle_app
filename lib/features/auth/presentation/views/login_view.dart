@@ -40,7 +40,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
     await ref
         .read(authViewModelProvider.notifier)
         .login(
-          username: _usernameController.text.trim(),
+          username: normalizeUsername(_usernameController.text),
           password: _passwordController.text,
         );
   }

@@ -8,9 +8,15 @@ void main() {
     expect(validateUsername('  '), AuthStrings.usernameRequired);
   });
 
-  test('accepts code-program with 4+ and 2+ digits', () {
+  test('accepts code-program with a 3+ char alphanumeric program', () {
     expect(validateUsername('2012345-3744'), isNull);
-    expect(validateUsername(' 1234-12 '), isNull);
+    expect(validateUsername(' 1234-123 '), isNull);
+    expect(validateUsername('2012345-3D01'), isNull);
+    expect(validateUsername('1234-3d01'), isNull);
+  });
+
+  test('normalizeUsername trims and upper-cases', () {
+    expect(normalizeUsername(' 1234-3d01 '), '1234-3D01');
   });
 
   test('rejects malformed usernames', () {
@@ -20,6 +26,8 @@ void main() {
       '1234-5',
       '1234',
       '1234-ab',
+      '1234-12',
+      '1234-3D_1',
       '1234--12',
     ]) {
       expect(
