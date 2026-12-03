@@ -4,6 +4,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
 import '../../../../core/extensions/snackbar_extension.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_scaffold.dart';
 import '../../../../core/widgets/async_value_widget.dart';
 import '../../domain/entities/tabulate.dart';
@@ -22,6 +23,7 @@ class TabulateView extends ConsumerStatefulWidget {
 class _TabulateViewState extends ConsumerState<TabulateView> {
   final _controller = WebViewController()
     ..setJavaScriptMode(JavaScriptMode.unrestricted)
+    ..setBackgroundColor(AppColors.pageBackground)
     ..setNavigationDelegate(
       NavigationDelegate(onNavigationRequest: tabulateNavigationDecision),
     )
